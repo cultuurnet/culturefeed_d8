@@ -13,7 +13,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides a base class for Culturefeed organizer search page blocks.
  */
-abstract class SearchPageBlockBase extends BlockBase implements ContainerFactoryPluginInterface {
+abstract class SearchPageBlockBase extends BlockBase implements ContainerFactoryPluginInterface, SearchPageBlockInterface {
 
   /**
    * {@inheritdoc}
@@ -47,6 +47,13 @@ abstract class SearchPageBlockBase extends BlockBase implements ContainerFactory
    */
   public function __construct(array $configuration, $plugin_id, $plugin_definition, protected SearchPageServiceManagerInterface $searchPageServiceManager, protected SearchPageServiceInterface $searchPageService) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function prepareSearch(): void {
+    $this->searchPageService->prepare();
   }
 
   /**

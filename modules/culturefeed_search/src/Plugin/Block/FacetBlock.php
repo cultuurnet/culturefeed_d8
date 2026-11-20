@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   deriver = "Drupal\culturefeed_search\Plugin\Derivative\FacetBlock"
  * )
  */
-class FacetBlock extends BlockBase implements ContainerFactoryPluginInterface {
+class FacetBlock extends BlockBase implements ContainerFactoryPluginInterface, SearchPageBlockInterface {
 
   /**
    * Constructs a new FacetBlock.
@@ -72,6 +72,13 @@ class FacetBlock extends BlockBase implements ContainerFactoryPluginInterface {
     return [
       'service' => 'culturefeed_agenda.search_page_service',
     ];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function prepareSearch(): void {
+    $this->searchPageService->prepare();
   }
 
   /**

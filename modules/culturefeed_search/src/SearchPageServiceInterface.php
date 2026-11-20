@@ -12,6 +12,15 @@ use Drupal\culturefeed_search\Facet\Facet;
 interface SearchPageServiceInterface {
 
   /**
+   * Executes the search if it has not been executed yet.
+   *
+   * Calling this before blocks are rendered guarantees that the search has
+   * fully completed before any block reads the result. Subsequent calls are
+   * no-ops.
+   */
+  public function prepare(): void;
+
+  /**
    * Get the number of items per page.
    *
    * @return int

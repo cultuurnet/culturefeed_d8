@@ -1,0 +1,4 @@
+culturefeed_content:
+  label: 'Culturefeed'
+  description: 'Field types provided by the CultureFeed modules'
+  weight: 0

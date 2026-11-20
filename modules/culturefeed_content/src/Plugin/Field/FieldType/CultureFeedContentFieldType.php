@@ -14,7 +14,7 @@ use Drupal\Core\TypedData\DataDefinition;
  *   id = "culturefeed_content",
  *   label = @Translation("Selection of search results"),
  *   description = @Translation("Culturefeed content"),
- *   category = @Translation("Culturefeed"),
+ *   category = "culturefeed",
  *   default_widget = "culturefeed_content_default",
  *   default_formatter = "culturefeed_content_default"
  * )

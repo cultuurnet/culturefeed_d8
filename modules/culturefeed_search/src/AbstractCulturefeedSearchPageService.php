@@ -132,6 +132,10 @@ abstract class AbstractCulturefeedSearchPageService implements SearchPageService
    * Execute the search and set the search result.
    */
   protected function execute(): void {
+    // Set the "searched" flag before executing, so a re-entrant call can never
+    // execute the query a second time or alter the query while it is running.
+    $this->setSearched();
+
     try {
       // Build the search query.
       $this->searchQuery->setStart($this->pagerManager->findPage() * $this->itemsPerPage);
@@ -169,6 +173,13 @@ abstract class AbstractCulturefeedSearchPageService implements SearchPageService
     if (!$this->hasSearched()) {
       $this->execute();
     }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function prepare(): void {
+    $this->search();
   }
 
   /**

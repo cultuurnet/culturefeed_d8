@@ -17,6 +17,7 @@ use Drupal\Core\Config\ConfigFactory;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\monolog\Logger\LoggerInterfacesAdapter;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\HandlerStack;
@@ -91,11 +92,12 @@ class DrupalCulturefeedSearchClient implements DrupalCulturefeedSearchClientInte
     $logger = $loggerChannelFactory->get('culturefeed_search_api');
 
     $handlerStack = HandlerStack::create();
-    if ($logger instanceof MonologLogger) {
+    if ($logger instanceof LoggerInterfacesAdapter) {
+      $realLogger = $logger->getAdaptedLogger();
       // If debug is enabled, set all handlers to debug mode.
       $level = $this->config->get('debug') ? Level::Debug : Level::Notice;
 
-      $handlers = $logger->getHandlers();
+      $handlers = $realLogger->getHandlers();
       foreach ($handlers as $handler) {
         assert($handler instanceof AbstractHandler);
         $handler->setLevel($level);
